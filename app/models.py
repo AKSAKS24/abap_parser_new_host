@@ -1,14 +1,13 @@
 from pydantic import BaseModel, Field
-from typing import List
 
 
 class ParseRequest(BaseModel):
-    pgm_name: str = Field(..., description="ABAP program or object name")
-    inc_name: str = Field(..., description="ABAP include/source unit name")
-    code: str = Field(..., description="Raw ABAP source code")
+    pgm_name: str = Field(..., description="Program/object name")
+    inc_name: str = Field(..., description="Include/source unit name")
+    code: str = Field(..., description="Full ABAP source code")
 
 
-class ParseBlock(BaseModel):
+class ParseResponseItem(BaseModel):
     pgm_name: str
     inc_name: str
     type: str
@@ -16,10 +15,3 @@ class ParseBlock(BaseModel):
     start_line: int
     end_line: int
     code: str
-
-
-class HealthResponse(BaseModel):
-    status: str
-
-
-ParseResponse = List[ParseBlock]
